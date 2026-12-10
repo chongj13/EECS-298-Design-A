@@ -80,13 +80,13 @@ Along with your quantized `.bin` files (`weights.bin`, `biases.bin`, `shifts.bin
 
 ### 4. Previous Demo
 
-Uploading Bitstream (.bit) and Hardware Description (.hwh) to AMD Kria K26 SOM (KV260 / KR260), PYNQ Linux (`ubuntu@192.168.10.2`)
+Uploading Bitstream (.bit) and Hardware Description (.hwh)
 <img width="1288" height="389" alt="Uploading Bitstream Hardware Files" src="https://github.com/user-attachments/assets/b6837034-69a4-43f5-bbbd-95560873f33c" />
 
-Uploading Image file and Weights .bin file
+Image file and Weights .bin file
 <img width="1312" height="193" alt="Uploading Weights Biases" src="https://github.com/user-attachments/assets/bec62023-0bc3-4535-a4fc-166857221a2c" />
 
-K26 SOM Board Run on PuTTY
+Latency and Result
 <img width="515" height="148" alt="Results Kria KR260" src="https://github.com/user-attachments/assets/1adaeb21-8ee8-4a6b-bcea-463f3ddcebb3" />
 
 Picture of Highlight Demo
