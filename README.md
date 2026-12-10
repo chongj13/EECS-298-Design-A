@@ -1,6 +1,6 @@
-# MobileNetV1-0.5 FPGA Accelerator (Design A)
+# MobileNetV1 FPGA Accelerator (Design A)
 
-This repository implements a low-latency INT8 **MobileNetV1-0.5** inference accelerator on the **AMD Kria K26 (`xck26-sfvc784-2LV-c`)** using a hybrid URAM/BRAM/LUTRAM memory hierarchy and `II=1` pipelined HLS compute kernels [0.1.15].
+This repository implements a low-latency INT8 **MobileNetV1** inference accelerator on the **AMD Kria K26 (`xck26-sfvc784-2LV-c`)** using a hybrid URAM/BRAM/LUTRAM memory hierarchy and `II=1` pipelined HLS compute kernels [0.1.15].
 
 ---
 
