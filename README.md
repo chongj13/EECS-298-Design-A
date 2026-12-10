@@ -78,18 +78,18 @@ After generating the bitstream, locate the two hardware files from your Vivado p
 
 Along with your quantized `.bin` files (`weights.bin`, `biases.bin`, `shifts.bin`, `image.bin`, `tf_logits.bin`) and `run_mobilenet.py`. Rename the `.bit` and `.hwh` files to matching names (`mobilenet.bit` and `mobilenet.hwh`), upload them to `/home/ubuntu/` on the board, and run `python3 /home/ubuntu/run_mobilenet.py`.
 
-### 4. Previous Demo
+## Previous Demo
 
-Uploading Bitstream (.bit) and Hardware Description (.hwh)
+### 1. Uploading Bitstream (.bit) and Hardware Description (.hwh)
 <img width="1288" height="389" alt="Uploading Bitstream Hardware Files" src="https://github.com/user-attachments/assets/b6837034-69a4-43f5-bbbd-95560873f33c" />
 
-Image file and Weights .bin file
+### 2. Image file and Weights .bin file
 <img width="1312" height="193" alt="Uploading Weights Biases" src="https://github.com/user-attachments/assets/bec62023-0bc3-4535-a4fc-166857221a2c" />
 
-Latency and Result
+### 3. Latency and Result
 <img width="515" height="148" alt="Results Kria KR260" src="https://github.com/user-attachments/assets/1adaeb21-8ee8-4a6b-bcea-463f3ddcebb3" />
 
-Picture of Highlight Demo
+### 4. Picture of Highlight Demo
 <img width="3840" height="5120" alt="Demo Highlight" src="https://github.com/user-attachments/assets/a7be92ad-11bd-45fe-b288-fe76367de863" />
 
 
