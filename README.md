@@ -80,13 +80,13 @@ Along with your quantized `.bin` files (`weights.bin`, `biases.bin`, `shifts.bin
 
 ## Previous Demo
 
-### 1. Uploading Bitstream (.bit) and Hardware Description (.hwh)
+### 1. Local Terminal: Uploading Bitstream (.bit) and Hardware Description (.hwh)
 <img width="1288" height="389" alt="Uploading Bitstream Hardware Files" src="https://github.com/user-attachments/assets/b6837034-69a4-43f5-bbbd-95560873f33c" />
 
-### 2. Image file and Weights .bin file
+### 2. Terminal: Image file and Weights .bin file
 <img width="1312" height="193" alt="Uploading Weights Biases" src="https://github.com/user-attachments/assets/bec62023-0bc3-4535-a4fc-166857221a2c" />
 
-### 3. Latency and Result
+### 3. Latency and Result (PuTTY)
 <img width="515" height="148" alt="Results Kria KR260" src="https://github.com/user-attachments/assets/1adaeb21-8ee8-4a6b-bcea-463f3ddcebb3" />
 
 ### 4. Picture of Highlight Demo
