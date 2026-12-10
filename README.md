@@ -83,7 +83,7 @@ Along with your quantized `.bin` files (`weights.bin`, `biases.bin`, `shifts.bin
 ### 1. Local Terminal: Uploading Bitstream (.bit) and Hardware Description (.hwh)
 <img width="1288" height="389" alt="Uploading Bitstream Hardware Files" src="https://github.com/user-attachments/assets/b6837034-69a4-43f5-bbbd-95560873f33c" />
 
-### 2. Local Terminal: Image file and Weights .bin file
+### 2. Terminal: Image file and Weights .bin file
 <img width="1312" height="193" alt="Uploading Weights Biases" src="https://github.com/user-attachments/assets/bec62023-0bc3-4535-a4fc-166857221a2c" />
 
 ### 3. PuTTY: Latency and Result
