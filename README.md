@@ -1,6 +1,6 @@
 # MobileNetV1-0.5 Hybrid URAM/BRAM HLS Accelerator (AMD Kria K26)
 
-A Vitis HLS hardware accelerator implementing quantized **INT8 MobileNetV1-0.5** inference on the **AMD Kria K26 SOM (XCK26)** (KV260 / KR260). The design eliminates off-chip DDR4 weight eviction across all convolutional layers by pinning all 807,648 convolutional weights in UltraRAM (`URAM288`) and isolating intermediate feature maps in a ping-pong buffer architecture with `II = 1` pipelined compute kernels.
+A Vitis HLS hardware accelerator implementing quantized **INT8 MobileNetV1-0.5** inference on the **AMD Kria K26 SOM (`xck26-sfvc784-2LV-c`)** (KV260 / KR260). Operating at **250 MHz**, the accelerator eliminates off-chip DDR4 weight eviction across all convolutional layers by pinning all 807,648 convolutional weights in UltraRAM (`URAM288`) and isolating intermediate feature maps in a ping-pong buffer architecture with `II = 1` pipelined compute kernels.
 
 ---
 
@@ -8,7 +8,7 @@ A Vitis HLS hardware accelerator implementing quantized **INT8 MobileNetV1-0.5**
 
 * **Zero Off-Chip Convolutional Weight Reloads:** All **807,648 INT8 weights** across `Conv2d_0` through `Conv2d_13_pw` (27 of 28 weighted layers) are burst-loaded once via AXI4-Master (`II = 1`) into cyclically reshaped UltraRAM (`factor=8`), delivering 8 parallel weights per clock cycle. Only the final `512 × 1001` classifier (`512,512` weights) streams directly from DDR4.
 * **Conflict-Free Ping-Pong Feature Map Staging:** Intermediate activations alternate between two disjoint URAM-backed regions (`uram_fm_ab` and `bram_fm_tmp`, cyclically reshaped by `factor=4`, `latency=2`). `dwconv3x3` always reads from `uram_fm_ab` and writes to `bram_fm_tmp`, while `conv1x1` reads from `bram_fm_tmp` and writes to the opposite ping-pong half of `uram_fm_ab`—eliminating read/write aliasing and DDR4 activation spills.
-* **II = 1 Pipelined Compute Engines:** Custom loop interchange, stride-aware halo input tiling, and register/LUTRAM weight caching sustain `II = 1` across `conv3x3`, `dwconv3x3` (16 MACs/cycle), `conv1x1` (16 MACs/cycle across an `8 × 16` tile), `avgpool`, and `fc`.
+* **II = 1 Pipelined Compute Engines (250 MHz):** Custom loop interchange, stride-aware halo input tiling, and register/LUTRAM weight caching sustain `II = 1` across `conv3x3`, `dwconv3x3` (16 MACs/cycle), `conv1x1` (16 MACs/cycle across an `8 × 16` tile), `avgpool`, and `fc`.
 
 ---
 
@@ -44,7 +44,7 @@ A Vitis HLS hardware accelerator implementing quantized **INT8 MobileNetV1-0.5**
 
 ---
 
-## AXI4 Interface Map (`mobilenet_top`)
+## AXI4 Interface Map (`mobilenet_top_0`)
 
 | Port | AXI Bundle | Depth | Description |
 | :--- | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ A Vitis HLS hardware accelerator implementing quantized **INT8 MobileNetV1-0.5**
 | `weights` | `m_axi` (`gmem2`) | `1,320,160` | `807,648` Conv weights + `512,512` FC weights |
 | `biases` | `m_axi` (`gmem3`) | `6,473` | Quantized per-channel biases |
 | `shifts` | `m_axi` (`gmem3`) | `5,472` | Per-channel requantization shift values |
-| `return` / pointers | `s_axilite` (`ctrl`) | — | Control registers and base addresses |
+| `return` / pointers | `s_axilite` (`ctrl`) | — | Control registers and 64-bit base addresses |
 
 ---
 
@@ -65,5 +65,15 @@ A Vitis HLS hardware accelerator implementing quantized **INT8 MobileNetV1-0.5**
 │   ├── mobilenet.h            # Network layer definitions, data types, and helper macros
 │   ├── mobilenet_top.cpp      # Top-level AXI interfaces, URAM/BRAM tiers, and ping-pong controller
 │   └── mobilenet_kernels.cpp  # Pipelined conv3x3, dwconv3x3, conv1x1, avgpool, and fc kernels
-├── tb/                        # C/RTL co-simulation testbench and golden weights/activations
+├── bitstream/
+│   ├── mobilenet.bit          # 250 MHz Vivado bitstream (xck26-sfvc784-2LV-c)
+│   └── mobilenet.hwh          # Hardware handoff metadata (design_1)
+├── data/
+│   ├── weights.bin            # Quantized INT8 convolutional + FC weights
+│   ├── biases.bin             # Quantized INT32 biases
+│   ├── shifts.bin             # Per-channel requantization bit-shifts
+│   ├── image.bin              # Quantized test input image (160×160×3)
+│   └── tf_logits.bin          # Golden TensorFlow reference logits for verification
+├── host/
+│   └── run_mobilenet.py       # PYNQ host inference & latency benchmark script
 └── README.md
