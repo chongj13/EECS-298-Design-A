@@ -1,4 +1,4 @@
-# Pinned-Weight MobileNetV1 FPGA Accelerator (Design A)
+# MobileNetV1 FPGA Accelerator (Design A)
 
 This repository implements a pinned-weight INT8 MobileNetV1 inference accelerator on the AMD Kria K26 (`xck26-sfvc784-2LV-c`) using a hybrid URAM/BRAM/LUTRAM memory hierarchy and unrolled MAC compute engines at 250 MHz.
 
